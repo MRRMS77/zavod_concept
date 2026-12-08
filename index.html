@@ -1579,6 +1579,117 @@ html:not(.js) .hero2 video{display:none}
 .prof .r{align-items:stretch;text-align:left}
 .pbar{width:100%;flex:none}
 .pb-v .pbar{flex:1;width:auto}
+/* блок «Собственное обжарочное производство»: одинаковые поля сверху и снизу, текст по центру высоты; факты в один ряд */
+.film.bleed{align-items:center}
+.film.bleed .film-in{padding:80px max(40px, calc((100vw - 1280px)/2 + 40px))}
+.film.bleed .film-in > .facts{max-width:900px;flex-wrap:nowrap;gap:48px}
+@media (max-width:900px){ .film.bleed .film-in > .facts{flex-wrap:wrap;gap:20px 32px} }
+@media (max-width:640px){ .film.bleed .film-in{padding:56px 16px} .film.bleed{min-height:0} }
+
+/* v16: таймлайн заказа — обжарим, отправим, доставим */
+.tline{list-style:none;margin:18px 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tline li{position:relative;padding-top:20px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tline li::before{content:"";position:absolute;top:0;left:0;width:12px;height:12px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px var(--orange-soft)}
+.tline li::after{content:"";position:absolute;top:5px;left:22px;right:-6px;height:2px;background:repeating-linear-gradient(90deg,var(--orange) 0 6px,transparent 6px 10px)}
+.tline li:last-child::after{display:none}
+.tline b{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tline span{font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tline small{font-size:12px;line-height:1.3;color:var(--muted)}
+.d-foot .tline{margin:12px 0}
+.d-foot .tline span{font-size:13px}
+.co-sum .tline{margin:18px 0 4px;padding-top:16px;border-top:1px solid var(--line)}
+.co-sum .tline li{padding-top:20px}
+@media (max-width:380px){ .tline span{font-size:13px} .tline small{font-size:11px} }
+.ship.done{display:block;padding:14px 16px}  /* не путать с .done — экраном «Заказ принят» */
+/* v17: таймлайн из двух шагов; карточка на первом экране поверх видео */
+.tline{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero2-roast .tline{margin:12px 0 0}
+.hero2-roast .tline b,.hero2-roast .tline small{color:#d9d4cd}
+.hero2-roast .tline span{color:#fff;font-family:var(--mono);font-size:18px}
+.hero2-roast .tline li::before{box-shadow:0 0 0 4px rgba(255,77,0,.3)}
+.hero2-roast .tline li::after{right:4px}
+@media (max-width:1100px){
+  .roast-card.hero2-roast{display:block;max-width:420px;padding:14px 16px}
+  .hero2-roast .tline span{font-size:16px}
+}
+/* телефон: карточка «Закажите сегодня» — одна компактная строка, первый экран целиком помещается */
+@media (max-width:720px){
+  .hero2-in{padding-top:56px}
+  .roast-card.hero2-roast{max-width:none;padding:10px 14px}
+  .hero2-roast .t{display:none}
+  .hero2-roast .tline{margin:0;gap:12px}
+  .hero2-roast .tline li{padding:0 0 0 18px;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:6px}
+  .hero2-roast .tline li::before{top:4px;width:8px;height:8px;box-shadow:0 0 0 3px rgba(255,77,0,.3)}
+  .hero2-roast .tline li::after{display:none}
+  .hero2-roast .tline b{font-size:10px}
+  .hero2-roast .tline span{font-size:14px}
+  .hero2-roast .tline small{display:none}
+}
+@media (max-width:720px){
+  .hero2-roast .tline li{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:1px}
+  .hero2-roast .tline li::before{top:3px}
+}
+.f-note{margin:12px 0 0;font-size:11px;line-height:1.4;color:rgba(255,255,255,.5)}
+.f-box .f-note{margin:0;font-size:12px;line-height:1.4;color:var(--muted)}
+
+/* v18: карточка «Закажите сегодня» на первом экране — две ровные строки «Обжарим / Отправим» с датами,
+   низ карточки на одной линии с фактами слева */
+.roast-card.hero2-roast{width:300px;padding:18px 20px;border-radius:16px;align-self:end;margin-bottom:2px}
+.hero2-roast .t{display:block;margin:0 0 6px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.hr-dates{margin:0}
+.hr-dates > div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 0}
+.hr-dates > div + div{border-top:1px solid rgba(255,255,255,.14)}
+.hr-dates > div:last-child{padding-bottom:0}
+.hr-dates dt{font-size:14px;color:#d9d4cd}
+.hr-dates dd{margin:0;font-family:var(--mono);font-size:18px;font-weight:700;color:#fff;white-space:nowrap}
+@media (max-width:1100px){
+  .roast-card.hero2-roast{width:auto;max-width:420px;padding:14px 18px}
+  .hero2-roast .t{display:block}
+}
+@media (max-width:720px){
+  .roast-card.hero2-roast{max-width:none;padding:12px 16px}
+  .hero2-roast .t{display:none}
+  .hr-dates{display:grid;grid-template-columns:1fr 1fr}
+  .hr-dates > div{flex-direction:column;align-items:flex-start;gap:2px;padding:0}
+  .hr-dates > div + div{border-top:0;border-left:1px solid rgba(255,255,255,.16);padding-left:16px}
+  .hr-dates dt{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+  .hr-dates dd{font-size:15px}
+}
+.hero2-in{grid-template-columns:minmax(0,1fr) 300px}
+.roast-card.hero2-roast{width:100%;box-sizing:border-box}
+@media (max-width:1100px){
+  .hero2-in{grid-template-columns:1fr}
+  .roast-card.hero2-roast{max-width:460px;padding:12px 16px}
+  .hero2-roast .t{display:none}
+  .hr-dates{display:grid;grid-template-columns:1fr 1fr}
+  .hr-dates > div{flex-direction:column;align-items:flex-start;gap:2px;padding:0}
+  .hr-dates > div + div{border-top:0;border-left:1px solid rgba(255,255,255,.16);padding-left:16px}
+  .hr-dates dt{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+  .hr-dates dd{font-size:15px}
+}
+@media (max-width:720px){ .roast-card.hero2-roast{max-width:none} }
+@media (max-width:1100px){ .hero2-in{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:380px){ .hr-dates dd{font-size:14px} .hr-dates > div + div{padding-left:12px} }
+@media (min-width:721px) and (max-width:1100px){ .hero2-in{padding-top:60px;padding-bottom:40px;gap:24px} .hero2-facts{margin-top:28px} }
+@media (min-width:721px) and (max-width:1100px){ .hero2-in{padding-top:48px} .hero2-facts{margin-top:22px;padding-top:16px} }
+
+/* v19: в карточке «Закажите сегодня» снова оранжевая линия дат: точки и пунктир соединяют «Обжарим» и «Отправим» */
+.hero2-roast .t{display:block;margin:0 0 14px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.hero2-roast .tline{margin:0;gap:16px}
+.hero2-roast .tline li{padding-top:22px;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:3px}
+.hero2-roast .tline li::before{display:block;top:0;width:12px;height:12px;box-shadow:0 0 0 4px rgba(255,77,0,.28)}
+.hero2-roast .tline li::after{display:block;top:5px;left:20px;right:-10px}
+.hero2-roast .tline li:last-child::after{display:none}
+.hero2-roast .tline b{font-size:11px;color:#d9d4cd}
+.hero2-roast .tline span{font-size:18px;color:#fff}
+.hero2-roast .tline small{display:none}
+@media (max-width:1100px){
+  .hero2-roast .t{display:none}
+  .hero2-roast .tline li{padding-top:20px}
+  .hero2-roast .tline span{font-size:15px}
+  .hero2-roast .tline b{font-size:10px}
+}
+@media (max-width:720px){ .hero2-roast .tline li{padding:20px 0 0} .roast-card.hero2-roast{padding:14px 16px 12px} }
 
 </style>
 <meta name="theme-color" content="#FF4D00">
@@ -1668,6 +1779,12 @@ html:not(.js) .hero2 video{display:none}
         <li><b>3–6 дней</b><span>доставка по России</span></li>
       </ul>
     </div>
+    <aside class="roast-card hero2-roast" aria-label="Когда обжарим и отправим заказ">
+      <div class="t">Закажите сегодня</div>
+      <div id="heroTl"><ol class="tline" aria-label="Когда обжарим и отправим заказ">
+  <li><b>Обжарим</b><span>9 декабря</span></li>
+  <li><b>Отправим</b><span>10 декабря</span></li></ol></div>
+    </aside>
   </div>
 </section>
 
@@ -2476,7 +2593,9 @@ html:not(.js) .hero2 video{display:none}
       <div class="f-row">
         <a href="https://t.me/zavodcoffeeru" target="_blank" rel="noopener"><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"></path><path d="m9 13 8-6"></path></svg></span>Telegram</a>
         <a href="https://vk.com/zavod.coffee" target="_blank" rel="noopener"><span class="si" aria-hidden="true" style="font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">VK</span>ВКонтакте</a>
+        <a href="https://www.instagram.com/zavod.coffee/" target="_blank" rel="noopener" data-ig=""><span class="si" aria-hidden="true" style="font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">IG</span>Instagram*</a>
       </div>
+      <p class="f-note">* Instagram принадлежит компании Meta, деятельность которой признана экстремистской и запрещена в России.</p>
     </div>
     <div class="f-box">
       <h3>Мы на маркетплейсах</h3>
@@ -2531,6 +2650,7 @@ html:not(.js) .hero2 video{display:none}
           <a href="https://market.yandex.ru/cc/UA1Nk2s" target="_blank" rel="noopener"><img data-a="ya" alt="Яндекс Маркет" loading="lazy" src="data:image/webp;base64,UklGRpAFAABXRUJQVlA4IIQFAADwGwCdASpgAGAAPkkejEQioaGaPC04KASEtQBjluB/a/xu7ka3vYfyR9qmqP2D8Nf0Lnr0jdTH8L7sfft6ivMA/S3pEeYD9iP2398z0IegB/KP7l1hHoAftn6Zn7kfCP+4/pj5qn2C/5ayJ/Zv9fw4ypOBmloxx+eVnj+mPReS82sJ97Ltsnz2s9i2/GLHO63eU6LJttxuA4l3zZuwGyIm3Jc1PvnKqg1kaXvEwz0DcKW7ShTxquqm9/akYvHSeAA+4HwTuKd+2Y+EiiDTD0u+vsd13fpEnzFcK4l6TnQt3N4HjkHCNoyAAP7oOAqB26/26/KvDteyM/ZGfsFgPAeWPTzV7BVIIkh0NpkUPtBV7x8YX90bzEkvTsCFqHzVnvjL4hFwLoxP1mnvgCjYsIMb4ubNeMJ8NGuUygalN/lmpnyT2OXlLcjfrGcdJ+aSaAAAL6GceNVnW+HeXFth9rAs/H7MT6Gs40j2579Lyp5OftL6P8rLxzbX3d79hr8Au3Dma4WqMeJ+hzQ9BKkfX1gvZqOzrzn8PnxFyEFXOTzxCCYvRFB3Kallnof7a1hhjZHyESIPWOrhLgljawtJxHm+erQvIHvhfZb2yEx+Y/8ubVA3wQ46VEICw+pFEN46MuixLS0NuCfLS0u8YaBf5V3tka/mp+OTInn3vnHXs7BdTwrZBVBwMsJHWnw5P6aUhg427/3vADVyPuYgZewQyEeT/4tPQBLokN8pFTc6o7vQoYDrLpOmGblIF8xx617poPm+p4CSHc35msQzBZA8+ZwKl5y+RhTD27eWNf2Wfm7jK1j7+JuTqIklI9nkRMe2b0vjFY9+CFspax+utYj7R91gzbd4g99oAtLpYBqSJITLxJGRYwK6n+3Bv8az+YSwrA7fvfq10u9F+m/VFHFaiOrzn+BzXZD7LmhsIdVbCAwJjlH4uATS26n1jpEQX5TcPphc8HpIDClzHh1wQ7tuwnTjzPrfuOgSSU9y71ao4TSYjrgeQTdnRvIwyq0kzIJNydFr8MugqZdnB+jmmtkLjjrrXGk+R30kVluHw9DQ1C6YHBQUUfpGVDfBHLtq5SRn7hhjBOJtK9JsDawQ//vU8txpKcRws+Y9pcAEFs7YFeISDfyEPUhu7E/+bPfQ+wNpW5OpIBE1XQroWfjTGF/nM5HkS/d1r7aeuYaIOUOsMo1E654A/ks189XbljzDE3Eu+fDErc4DEVZ6j8sYfarSkPbt1iT1N9svKejG2irDE8FVSxVQctM1e4CfQ02Z/zHZQ8mZFu0aa8QrVep78wBdprG17TKURKpfZbeZ0aB8C39u7NhiXBWK8CSCdATs6UPE2UtHULotYXfItrxI7LtaSMQ7yIlYIRSZ6df4dEIp6OCVYMFCq+7IPlJktwGgJA+59a4CCUNwbK5/Rt5C0q9yfI41oYRZVVVK7luZTkRcEfdF8YIL2mtEXwa8kAKvEvF3PTH99s8DciQVmAs6+IvXWEnPD+d6WUuikXfz125ztVKVOb8/tqAl/8HQPOUlKmAWob95bdV+oZ4bX76nbelW4vJ5ULcCtyndik2FZH1M5ZKUI3e9l5xyLPeeDi9E6BrsVuYjn61x7vWS2p3oIwBn3o/172Iud+4F+qy03FAfw63X7adatpXF3Gq7iEfG29SNUL0iiFBcejQ4VF0cTj3XKoQ/bByUj8soQXrrdwMRjhrrmCj/JO5eG/qVZ77HvzEUhHx75xeP/4ybX8hiMqvdohzqdaetiG/wA4+c8NdRR867icSs6i5S53XxkFvQLxFY6wTJ1WQ4LYKMqvv3uXncth8oSjDsgBl059eoctlDmIF0QreixTbfyL741WwDgmP6rNMBVagLFnDhxv/AuM/VlbRKAAAAAA==" data-k="ya"></a>
           <a href="https://t.me/zavodcoffeemsc" target="_blank" rel="noopener" aria-label="Telegram"><span class="si fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"></path><path d="m9 13 8-6"></path></svg></span></a>
           <a href="https://vk.com/zavod.coffee?t2fs=c9c3aa4a5c6352e281_3" target="_blank" rel="noopener" aria-label="ВКонтакте"><span class="si fi" aria-hidden="true" style="font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">VK</span></a>
+          <a href="https://www.instagram.com/zavod.coffee/" target="_blank" rel="noopener" aria-label="Instagram" data-ig=""><span class="si fi" aria-hidden="true" style="font-family:var(--mono);font-weight:700;font-size:12px;color:#fff">IG</span></a>
         </div>
       </div>
       <div><h4>Каталог</h4><ul>
@@ -2581,6 +2701,7 @@ html:not(.js) .hero2 video{display:none}
     <div class="tot" id="discRow" style="display:none;color:var(--orange)"><span></span><span id="disc">−0 ₽</span></div>
     <div class="tot"><span>Доставка</span><span id="dlv">при оформлении</span></div>
     <div class="tot big"><span>Итого</span><span id="total">0 ₽</span></div>
+    <div id="cartTl"></div>
     <a class="btn wide" href="https://www.zavodcoffee.ru/" id="checkout" data-href="#/checkout" target="_blank" rel="noopener">Оформить заказ</a>
   </div>
 </aside>
@@ -2853,6 +2974,11 @@ ZC.eqTitles = () => {
   ZC.on && ZC.on('route', go);
 })();
 
+/* Таймлайн заказа: обжарим завтра, отправим послезавтра. Даты от текущего дня, выходные не учитываются (для концепта). */
+ZC.timeline = () => `<ol class="tline" aria-label="Когда обжарим и отправим заказ">
+  <li><b>Обжарим</b><span>${ZC.dfmt(ZC.day(1))}</span></li>
+  <li><b>Отправим</b><span>${ZC.dfmt(ZC.day(2))}</span></li></ol>`;
+
 </script>
 <script>
 /* Оболочка, общая для всех страниц: шапка, поиск, меню каталога, корзина, быстрый просмотр, общие клики. */
@@ -2965,6 +3091,7 @@ function renderCart(){
   $('#discRow span').textContent = t.discLabel;
   $('#disc').textContent = '−' + fmt(t.disc);
   $('#dlv').textContent = t.free ? 'бесплатно' : 'при оформлении';
+  $('#cartTl').innerHTML = t.n ? ZC.timeline() : '';
   $('#ship').classList.toggle('done', t.free);
   $('#shipTxt').innerHTML = t.free ? '<b>Доставка бесплатная</b>' : `До бесплатной доставки <b>${fmt(t.left)}</b>`;
   $('#shipBar').style.width = Math.min(100, t.goods / ZC.FREE * 100) + '%';
@@ -3069,6 +3196,9 @@ $$('video[data-poster]').forEach(v => {
   v.addEventListener('error', () => { v.style.visibility = 'hidden'; }, true);
   v.addEventListener('loadeddata', () => { v.style.visibility = ''; });
 });
+
+/* ---------- первый экран: когда обжарим и отправим ---------- */
+$('#heroTl').innerHTML = ZC.timeline();
 
 /* ---------- витрина каталога на главной ---------- */
 $('#seg').innerHTML = `<button class="all" type="button" data-m="all" aria-pressed="true">Весь кофе</button>` + ZC.CATS.map(c =>
@@ -3571,6 +3701,7 @@ function render(r){
           <button class="btn" type="button" id="pAdd">В корзину</button>
         </div>
         <div class="pdp-incart" id="pInCart"></div>
+        ${ZC.timeline()}
         <ul class="pdp-perks">
           <li>Бесплатная доставка от 3000 ₽: по Москве 3 дня, по России 3–6 дней</li>
           <li>Оплата картой на сайте или при получении</li>
@@ -3671,8 +3802,8 @@ let carrier = 'cdek';
 
 /* способ доставки пока один — курьер до двери; служба на выбор */
 const CARRIER = {
-  cdek: {t:'СДЭК', s:'4–6 дней', d:'курьер СДЭК, 4–6 дней'},
-  integral: {t:'«Интеграл курьер»', s:'3–6 дней', d:'«Интеграл курьер», 3–6 дней'},
+  cdek: {t:'СДЭК', s:'4–6 дней', d:'курьер СДЭК, 4–6 дней', tl:{from:4, to:6, note:'курьер СДЭК, 4–6 дней'}},
+  integral: {t:'«Интеграл курьер»', s:'3–6 дней', d:'«Интеграл курьер», 3–6 дней', tl:{from:3, to:6, note:'«Интеграл курьер», 3–6 дней'}},
 };
 const req = '<i class="req" aria-hidden="true">*</i>';
 
@@ -3692,7 +3823,8 @@ function summaryHTML(){
     <div class="ship${t.free ? ' done' : ''}"><span>${t.free ? '<b>Доставка бесплатная</b>' : `До бесплатной доставки <b>${fmt(t.left)}</b>`}</span><div class="bar"><i style="width:${Math.min(100, t.goods / ZC.FREE * 100)}%"></i></div></div>
     <div class="tot"><span>Доставка, ${CARRIER[carrier].t}</span><span>${t.free ? 'бесплатно' : 'по тарифу'}</span></div>
     <div class="tot big"><span>Итого</span><span>${fmt(t.total)}</span></div>
-    ${t.free ? '' : '<div class="co-hint">Доставка бесплатная от 3000 ₽. Для заказа меньше в рабочей версии стоимость рассчитается здесь по адресу.</div>'}`;
+    ${t.free ? '' : '<div class="co-hint">Доставка бесплатная от 3000 ₽. Для заказа меньше в рабочей версии стоимость рассчитается здесь по адресу.</div>'}
+    ${ZC.timeline()}`;
 }
 
 function formHTML(){
@@ -3751,8 +3883,8 @@ function doneHTML(o){
       <ol class="done-tl">
         <li class="ok"><b>Сегодня</b><span>Заказ принят</span></li>
         <li class="hot"><b>В течение рабочего дня</b><span>Менеджер подтвердит заказ</span></li>
-        <li><b>После подтверждения</b><span>Обжариваем и передаём в доставку: ${CARRIER[o.carrier].d}</span></li>
-        <li><b>${CARRIER[o.carrier].s}</b><span>Курьер привезёт заказ до двери</span></li>
+        <li><b>${ZC.dfmt(ZC.day(1))}</b><span>Обжарим ваш кофе</span></li>
+        <li><b>${ZC.dfmt(ZC.day(2))}</b><span>Отправим: ${CARRIER[o.carrier].d}</span></li>
       </ol>
       <div class="done-sum">${o.items.map(i => `<div><span>${esc(i.name)} × ${i.qty}</span><span>${fmt(i.sum)}</span></div>`).join('')}
         ${o.free ? '<div><span>Доставка</span><span>бесплатно</span></div>' : ''}<div class="big"><span>Итого${o.pay === 'cod' ? ', оплата при получении' : ''}</span><span>${fmt(o.total)}</span></div></div>
