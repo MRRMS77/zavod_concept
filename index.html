@@ -1531,6 +1531,21 @@ html:not(.js) .hero2 video{display:none}
 .card .prof ~ .buy{margin-top:0}
 /* скрытая кнопка («Показать ещё», когда показано всё) не должна оставаться видимой из-за display у .btn */
 .btn[hidden],button[hidden]{display:none!important}
+/* список помола с подписью «Помол» внутри поля: сразу понятно, что это выбор помола, а не фасовки */
+.grind-w{position:relative;display:block;min-width:0}
+.opts-row .grind-w{flex:1}
+.grind-w > span{position:absolute;left:11px;top:5px;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+.grind-w .grind{height:40px;padding:13px 26px 0 10px;font-size:13px;line-height:1.2;-webkit-appearance:none;appearance:none;cursor:pointer;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center}
+.grind-w .grind:hover{border-color:#000}
+@media (max-width:560px){ .card .grind-w{display:none} }
+/* узкая карточка (планшет, 3 колонки): фасовка и помол друг под другом, чтобы «Под эспрессо» помещалось целиком */
+.grid > .card{container-type:inline-size}
+@container (max-width:250px){
+  .opts-row{flex-direction:column;align-items:stretch}
+  .opts-row .wsw{width:100%}
+  .opts-row .wsw button{flex:1}
+}
 
 </style>
 <meta name="theme-color" content="#FF4D00">
@@ -1673,7 +1688,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/kosmo-blend-bl" target="_blank">Космо Бленд BL</a></h3>
       <div class="notes"><span>шоколад</span><span>кока-кола</span><span>малиновое варенье</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p57|250" aria-pressed="false">250 г</button><button type="button" data-cw="p57|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p57|250" aria-pressed="false">250 г</button><button type="button" data-cw="p57|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p57"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p57">8&nbsp;362 ₽<small>за 1 кг</small></span><span data-buy="p57"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/kosmo-blend-bl" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-coffee f-all f-espresso" data-card="p58" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -1687,7 +1702,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/uganda-ruvenzori-es" target="_blank">Уганда Рувензори ES</a></h3>
       <div class="notes"><span>карамель</span><span>зелёное яблоко</span><span>красные ягоды</span><span>жёлтое яблоко</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p58|250" aria-pressed="false">250 г</button><button type="button" data-cw="p58|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p58|250" aria-pressed="false">250 г</button><button type="button" data-cw="p58|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p58"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p58">3&nbsp;785 ₽<small>за 1 кг</small></span><span data-buy="p58"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/uganda-ruvenzori-es" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-coffee f-all f-cup" data-card="p59" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -1701,7 +1716,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/uganda-ruvenzori-fl" target="_blank">Уганда Рувензори FL</a></h3>
       <div class="notes"><span>карамель</span><span>чёрный чай</span><span>красные ягоды</span><span>жёлтое яблоко</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p59|250" aria-pressed="false">250 г</button><button type="button" data-cw="p59|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p59|250" aria-pressed="false">250 г</button><button type="button" data-cw="p59|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p59"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p59">3&nbsp;785 ₽<small>за 1 кг</small></span><span data-buy="p59"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/uganda-ruvenzori-fl" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-coffee f-all f-filter" data-card="p60" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -1715,7 +1730,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/meksika-kisaya-fl" target="_blank">Мексика Кисая FL</a></h3>
       <div class="notes"><span>чернослив</span><span>цветочный мёд</span><span>карамель</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p60|250" aria-pressed="false">250 г</button><button type="button" data-cw="p60|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p60|250" aria-pressed="false">250 г</button><button type="button" data-cw="p60|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p60"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p60">2&nbsp;789 ₽<small>за 1 кг</small></span><span data-buy="p60"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/meksika-kisaya-fl" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-coffee f-all f-espresso" data-card="p61" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -1729,7 +1744,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/meksika-kisaya-es" target="_blank">Мексика Кисая ES</a></h3>
       <div class="notes"><span>чернослив</span><span>цветочный мёд</span><span>карамель</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p61|250" aria-pressed="false">250 г</button><button type="button" data-cw="p61|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p61|250" aria-pressed="false">250 г</button><button type="button" data-cw="p61|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p61"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p61">2&nbsp;789 ₽<small>за 1 кг</small></span><span data-buy="p61"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/meksika-kisaya-es" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-coffee f-all f-cup f-turk" data-card="p62" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -1743,7 +1758,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/keniya-maunt" target="_blank">Кения Маунт</a></h3>
       <div class="notes"><span>тёмный шоколад</span><span>чёрный чай</span><span>вишня</span><span>чёрная смородина</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p62|250" aria-pressed="false">250 г</button><button type="button" data-cw="p62|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p62|250" aria-pressed="false">250 г</button><button type="button" data-cw="p62|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p62"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p62">3&nbsp;422 ₽<small>за 1 кг</small></span><span data-buy="p62"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/keniya-maunt" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-coffee f-all f-turk f-espresso" data-card="p0" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -1757,7 +1772,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/braziliya-rodomuno-es" target="_blank">Бразилия Родомуньо ES</a></h3>
       <div class="notes"><span>черника</span><span>молочный шоколад</span><span>орех пекан</span><span>черничный джем</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p0|250" aria-pressed="false">250 г</button><button type="button" data-cw="p0|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p0|250" aria-pressed="false">250 г</button><button type="button" data-cw="p0|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p0"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p0">2&nbsp;141 ₽<small>за 1 кг</small></span><span data-buy="p0"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/braziliya-rodomuno-es" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-coffee f-all f-espresso" data-card="p2" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -1771,7 +1786,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/kolumbiya-flor-de-lila-es" target="_blank">Колумбия Флор де Лила ES</a></h3>
       <div class="notes"><span>грейпфрут</span><span>черный чай</span><span>жасмин</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p2|250" aria-pressed="false">250 г</button><button type="button" data-cw="p2|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p2|250" aria-pressed="false">250 г</button><button type="button" data-cw="p2|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p2"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p2">5&nbsp;328 ₽<small>за 1 кг</small></span><span data-buy="p2"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/kolumbiya-flor-de-lila-es" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-drip f-all f-drip" data-card="p3" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -1799,7 +1814,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/efiopiya-gigesa" target="_blank">Эфиопия Гигеса</a></h3>
       <div class="notes"><span>тёмные ягоды</span><span>абрикос</span><span>карамель</span><span>цветочный мёд</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p4|250" aria-pressed="false">250 г</button><button type="button" data-cw="p4|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p4|250" aria-pressed="false">250 г</button><button type="button" data-cw="p4|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p4"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p4">4&nbsp;067 ₽<small>за 1 кг</small></span><span data-buy="p4"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/efiopiya-gigesa" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-coffee f-all f-espresso" data-card="p5" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -1813,7 +1828,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/ruanda-nyakibanda-es" target="_blank">Руанда Ньякибанда ES</a></h3>
       <div class="notes"><span>карамель</span><span>брусника</span><span>красный апельсин</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p5|250" aria-pressed="false">250 г</button><button type="button" data-cw="p5|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p5|250" aria-pressed="false">250 г</button><button type="button" data-cw="p5|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p5"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p5">3&nbsp;386 ₽<small>за 1 кг</small></span><span data-buy="p5"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/ruanda-nyakibanda-es" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-drip f-all f-drip" data-card="p7" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -1897,7 +1912,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/kolumbiya-el-karmen-dekaf" target="_blank">Колумбия Эль Кармен Декаф</a></h3>
       <div class="notes"><span>апельсин</span><span>имбирный пряник</span><span>мускатный орех</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p26|250" aria-pressed="false">250 г</button><button type="button" data-cw="p26|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p26|250" aria-pressed="false">250 г</button><button type="button" data-cw="p26|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p26"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p26">4&nbsp;289 ₽<small>за 1 кг</small></span><span data-buy="p26"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/kolumbiya-el-karmen-dekaf" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-coffee f-all f-cup" data-card="p28" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -1911,7 +1926,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/gonduras-montekristo-pakamara" target="_blank">Гондурас Монтекристо Пакамара</a></h3>
       <div class="notes"><span>мед</span><span>желтое яблоко</span><span>выпечка</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p28|250" aria-pressed="false">250 г</button><button type="button" data-cw="p28|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p28|250" aria-pressed="false">250 г</button><button type="button" data-cw="p28|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p28"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p28">5&nbsp;256 ₽<small>за 1 кг</small></span><span data-buy="p28"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/gonduras-montekristo-pakamara" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-coffee f-all f-filter" data-card="p29" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -1925,7 +1940,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/efiopiya-aricha-adorsi-fl" target="_blank">Эфиопия Арича Адорси FL</a></h3>
       <div class="notes"><span>папайя</span><span>абрикос</span><span>ваниль</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p29|250" aria-pressed="false">250 г</button><button type="button" data-cw="p29|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p29|250" aria-pressed="false">250 г</button><button type="button" data-cw="p29|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p29"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p29">3&nbsp;325 ₽<small>за 1 кг</small></span><span data-buy="p29"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/efiopiya-aricha-adorsi-fl" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-coffee f-all f-filter" data-card="p30" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -1939,7 +1954,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/keniya-kii" target="_blank">Кения КИИ</a></h3>
       <div class="notes"><span>грейпфрут</span><span>лайм</span><span>зеленое яблоко</span><span>малина</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p30|250" aria-pressed="false">250 г</button><button type="button" data-cw="p30|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p30|250" aria-pressed="false">250 г</button><button type="button" data-cw="p30|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p30"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p30">4&nbsp;801 ₽<small>за 1 кг</small></span><span data-buy="p30"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/keniya-kii" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-coffee f-all f-cup f-turk" data-card="p32" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -1953,7 +1968,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/braziliya-rodomuno-fl" target="_blank">Бразилия Родомуньо FL</a></h3>
       <div class="notes"><span>молочный шоколад</span><span>орех пекан</span><span>черничный джем</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p32|250" aria-pressed="false">250 г</button><button type="button" data-cw="p32|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p32|250" aria-pressed="false">250 г</button><button type="button" data-cw="p32|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p32"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p32">2&nbsp;141 ₽<small>за 1 кг</small></span><span data-buy="p32"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/braziliya-rodomuno-fl" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-coffee f-all f-filter" data-card="p33" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -1967,7 +1982,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/kolumbiya-kasa-negra-papayo" target="_blank">Колумбия Каса Негра Папайо</a></h3>
       <div class="notes"><span>манго</span><span>персик</span><span>малиновое варенье</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p33|250" aria-pressed="false">250 г</button><button type="button" data-cw="p33|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p33|250" aria-pressed="false">250 г</button><button type="button" data-cw="p33|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p33"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p33">8&nbsp;344 ₽<small>за 1 кг</small></span><span data-buy="p33"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/kolumbiya-kasa-negra-papayo" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-coffee f-all f-filter" data-card="p34" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -1981,7 +1996,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/kolumbiya-flor-de-lila" target="_blank">Колумбия Флор де Лила</a></h3>
       <div class="notes"><span>грейпфрут</span><span>черный чай</span><span>жасмин</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p34|250" aria-pressed="false">250 г</button><button type="button" data-cw="p34|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p34|250" aria-pressed="false">250 г</button><button type="button" data-cw="p34|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p34"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p34">3&nbsp;800 ₽<small>за 1 кг</small></span><span data-buy="p34"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/kolumbiya-flor-de-lila" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-coffee f-all f-filter" data-card="p35" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -1995,7 +2010,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/kolumbiya-las-brisas-ombligon" target="_blank">Колумбия Лас Брисас Омблигон</a></h3>
       <div class="notes"><span>какао</span><span>кока-кола</span><span>сушенная дыня</span><span>малиновое варенье</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p35|250" aria-pressed="false">250 г</button><button type="button" data-cw="p35|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p35|250" aria-pressed="false">250 г</button><button type="button" data-cw="p35|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p35"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p35">9&nbsp;963 ₽<small>за 1 кг</small></span><span data-buy="p35"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/kolumbiya-las-brisas-ombligon" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-coffee f-all f-cup" data-card="p36" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -2009,7 +2024,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/indoneziya-sumatra-lintong" target="_blank">Индонезия Суматра Линтонг</a></h3>
       <div class="notes"><span>красная слива</span><span>черная смородина</span><span>шиповник</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p36|250" aria-pressed="false">250 г</button><button type="button" data-cw="p36|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p36|250" aria-pressed="false">250 г</button><button type="button" data-cw="p36|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p36"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p36">3&nbsp;823 ₽<small>за 1 кг</small></span><span data-buy="p36"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/indoneziya-sumatra-lintong" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-coffee f-all f-filter" data-card="p37" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -2023,7 +2038,7 @@ html:not(.js) .hero2 video{display:none}
       <h3><a href="https://www.zavodcoffee.ru/coffee/efiopiya-beshasha-2" target="_blank">Эфиопия Бешаша</a></h3>
       <div class="notes"><span>лайм</span><span>тимьян</span><span>кардамон</span></div>
       <div class="prof"><div class="r">Плотность <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="r">Сладость <span class="dots10 "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div><div class="r">Кислотность <span class="dots10 acid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div></div>
-      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p37|250" aria-pressed="false">250 г</button><button type="button" data-cw="p37|1000" aria-pressed="true">1 кг</button></div></div>
+      <div class="opts-row"><div class="wsw" role="group" aria-label="Фасовка"><button type="button" data-cw="p37|250" aria-pressed="false">250 г</button><button type="button" data-cw="p37|1000" aria-pressed="true">1 кг</button></div><label class="grind-w" for="g-p37"><span>Помол</span></label></div>
       <div class="buy"><span class="price" data-price="p37">3&nbsp;298 ₽<small>за 1 кг</small></span><span data-buy="p37"><a class="btn sm" href="https://www.zavodcoffee.ru/coffee/efiopiya-beshasha-2" target="_blank" rel="noopener">Купить</a></span></div>
     </article><article class="card k-drip f-all f-drip" data-card="p38" style="animation: auto ease 0s 1 normal none running none;">
       <div class="card-media">
@@ -2634,7 +2649,8 @@ ZC.bagsHTML = (p, lazy = true) => {
   return `<span class="bags"><img class="bag b1000" src="${A[p.a]}" alt="${alt}, 1 кг"${l}><img class="bag b250" src="${A[p.a250]}" alt="${alt}, 250 г"${l}></span>`;
 };
 ZC.GRINDS = ['В зёрнах','Под эспрессо','Под фильтр','Под чашку','Под турку'];
-ZC.defGrind = p => !ZC.isCoffee(p) ? '' : p.type === 'filter' ? 'Под фильтр' : 'В зёрнах';
+// помол по умолчанию всегда «В зёрнах»: обжарка не определяет, как покупатель будет заваривать
+ZC.defGrind = p => ZC.isCoffee(p) ? 'В зёрнах' : '';
 ZC.fits = (p, m) => m==='all' ? (p.kind==='coffee' || p.kind==='drip') : m==='tea' ? p.kind==='tea' : m==='acc' ? p.kind==='acc' : p.cats.includes(m);
 /* Вкус: у каждого сорта одна главная группа (поле taste в data/products.json), чтобы фильтр показывал разные сорта.
    Группа выбрана по первым нотам описания; обжарщик может поменять её в JSON. */
@@ -2738,7 +2754,7 @@ ZC.cardHTML = p => {
       <h3><a href="${ZC.link(p)}">${ZC.esc(p.name)}</a></h3>
       ${p.notes.length ? `<div class="notes">${p.notes.slice(0,4).map(n => `<span>${n}</span>`).join('')}</div>` : (p.about ? `<p class="desc">${p.about.split('. ')[0]}.</p>` : '')}
       ${ZC.prof(p)}
-      ${ZC.isCoffee(p) ? `<div class="opts-row">${ZC.wSwitch(p, w)}<label class="sr" for="g-${p.id}">Помол</label><select class="grind" id="g-${p.id}" data-grind="${p.id}">${ZC.GRINDS.map(g => `<option ${g===ZC.defGrind(p)?'selected':''}>${g}</option>`).join('')}</select></div>` : ''}
+      ${ZC.isCoffee(p) ? `<div class="opts-row">${ZC.wSwitch(p, w)}<label class="grind-w" for="g-${p.id}"><span>Помол</span><select class="grind" id="g-${p.id}" data-grind="${p.id}" title="Помол: в зёрнах или под способ заваривания">${ZC.GRINDS.map(g => `<option ${g===ZC.defGrind(p)?'selected':''}>${g}</option>`).join('')}</select></label></div>` : ''}
       <div class="buy"><span class="price" data-price="${p.id}">${ZC.fmt(ZC.priceOf(p, w))}<small>${ZC.UNIT(p, w)}</small></span><span data-buy="${p.id}">${ZC.buyCtl(p)}</span></div>
     </article>`;
 };
@@ -3137,8 +3153,7 @@ function renderQuiz(){
       <h3><a href="${ZC.link(p)}">${ZC.esc(p.name)}</a></h3>
       <div class="notes" style="margin-bottom:12px">${p.notes.map(n=>`<span>${n}</span>`).join('')}</div>
       ${ZC.prof(p)}
-      <label class="sr" for="qg-${p.id}">Помол</label>
-      <select class="grind" id="qg-${p.id}" style="margin-top:14px">${ZC.GRINDS.map(x=>`<option ${x===g?'selected':''}>${x}</option>`).join('')}</select>
+      <label class="grind-w" for="qg-${p.id}" style="margin-top:14px"><span>Помол</span><select class="grind" id="qg-${p.id}">${ZC.GRINDS.map(x=>`<option ${x===g?'selected':''}>${x}</option>`).join('')}</select></label>
       <div class="acts"><button class="btn sm" type="button" data-add="${p.id}">В корзину за ${fmt(p.price)}</button><a class="btn sm ghost" href="${ZC.link(p)}">Подробнее</a></div>
       <div class="alt">${next ? `<button type="button" data-qalt>Показать другой вариант: ${ZC.esc(next.name)}</button> или ` : ''}<button type="button" data-qrestart>пройти заново</button><br><a href="https://mrqz.me/idealnyj-vkus-kofe" target="_blank" rel="noopener">Подробный подбор кофе с консультантом</a></div>
     </div></div>`;
