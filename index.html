@@ -1520,6 +1520,15 @@ html:not(.js) .hero2 video{display:none}
 .co-submit2{height:56px;font-size:15px}
 .f select.co-sel{height:50px;border:1.5px solid var(--line);border-radius:var(--r-s);padding:0 40px 0 14px;font:inherit;font-size:16px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;-webkit-appearance:none;appearance:none;color:#000;cursor:pointer}
 .f select.co-sel:focus{outline:none;border-color:#000}
+/* колонки сетки строго равные: длинное слово или список помола не должны расширять одну колонку */
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:767px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid > .card{min-width:0}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){.grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card .prof ~ .buy{margin-top:0}
 
 </style>
 <meta name="theme-color" content="#FF4D00">
@@ -2761,6 +2770,32 @@ ZC.post = slug => ZC.BLOG.find(b => b.slug === slug);
 ZC.dateRu = d => new Date(d).toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'});
 ZC.postMeta = b => `${b.date ? `<time datetime="${b.date}">${ZC.dateRu(b.date)}</time> · ` : ''}${b.min} мин чтения`;
 ZC.postHTML = (b, lazy = true) => `<a class="post" href="#/blog/${b.slug}"><span class="ph"><img src="${A[b.img]}" alt=""${lazy ? ' loading="lazy"' : ''}><span class="tag">${ZC.esc(b.tag)}</span></span><span class="meta">${ZC.postMeta(b)}</span><h3>${ZC.esc(b.title)}</h3><p>${ZC.esc(b.excerpt)}</p></a>`;
+
+/* Карточки в одном ряду сетки: названия выравниваются по самому высокому в ряду (1, 2 или 3 строки),
+   чтобы ноты, шкалы вкуса, фасовка и цена у соседних карточек стояли на одном уровне.
+   В смешанном ряду (кофе и дрип-пакеты) шкалы вкуса у дрипов поднимаются на высоту переключателя фасовки.
+   Пересчёт — после любой перерисовки сетки, при повороте экрана и после загрузки шрифтов. */
+ZC.eqTitles = () => {
+  document.querySelectorAll('.grid').forEach(g => {
+    const hs = [...g.querySelectorAll(':scope > .card h3')];
+    hs.forEach(h => { h.style.minHeight = ''; const pr = h.closest('.card').querySelector('.prof'); if (pr) pr.style.marginBottom = ''; });
+    const rows = new Map();
+    hs.forEach(h => { const c = h.closest('.card'); if (!c.offsetParent) return; const t = c.offsetTop; if (!rows.has(t)) rows.set(t, []); rows.get(t).push(h); });
+    rows.forEach(r => { if (r.length < 2) return; const m = Math.max(...r.map(h => h.offsetHeight)); r.forEach(h => { if (h.offsetHeight < m) h.style.minHeight = m + 'px'; });
+      // в ряду с кофе в зёрнах у дрип-пакетов нет переключателя фасовки: шкалы вкуса поднимаем на его высоту
+      const cards = r.map(h => h.closest('.card')), opt = cards.map(c => c.querySelector('.opts-row')).find(Boolean);
+      if (!opt) return;
+      const shift = opt.offsetHeight + (parseFloat(getComputedStyle(cards[0]).rowGap) || 0);
+      cards.forEach(c => { const pr = c.querySelector('.prof'); if (pr && !c.querySelector('.opts-row')) pr.style.marginBottom = shift + 'px'; }); });
+  });
+};
+(() => {
+  let raf = 0; const go = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(ZC.eqTitles); };
+  new MutationObserver(ms => { if (ms.some(m => m.target.classList && m.target.classList.contains('grid') || [...m.addedNodes].some(n => n.classList && n.classList.contains('grid')))) go(); })
+    .observe(document.documentElement, {childList: true, subtree: true});
+  addEventListener('resize', go); if (document.fonts) document.fonts.ready.then(go);
+  ZC.on && ZC.on('route', go);
+})();
 
 </script>
 <script>
