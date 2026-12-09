@@ -1729,6 +1729,8 @@ header.site{background:rgba(255,255,255,.97);backdrop-filter:none;-webkit-backdr
 .pdp-text.clamp.open{max-height:none}
 .pdp-text.clamp.open::after{display:none}
 .pdp-moreb{display:block;margin:-12px 0 22px}
+/* главная: панель «обжарим — отправим» убрана из первого экрана */
+.hero2-in{grid-template-columns:minmax(0,1fr)}
 
 </style>
 <meta name="theme-color" content="#FF4D00">
@@ -1817,12 +1819,6 @@ header.site{background:rgba(255,255,255,.97);backdrop-filter:none;-webkit-backdr
         <li><b>3–6 дней</b><span>доставка по России</span></li>
       </ul>
     </div>
-    <aside class="roast-card hero2-roast" aria-label="Когда обжарим и отправим заказ">
-      <div class="t">Закажите сегодня</div>
-      <div id="heroTl"><ol class="tline" aria-label="Когда обжарим и отправим заказ">
-  <li><b>Обжарим</b><span>10 декабря</span></li>
-  <li><b>Отправим</b><span>11 декабря</span></li></ol></div>
-    </aside>
   </div>
 </section>
 
@@ -3244,9 +3240,6 @@ $$('video[data-poster]').forEach(v => {
   v.addEventListener('error', () => { v.style.visibility = 'hidden'; }, true);
   v.addEventListener('loadeddata', () => { v.style.visibility = ''; });
 });
-
-/* ---------- первый экран: когда обжарим и отправим ---------- */
-$('#heroTl').innerHTML = ZC.timeline();
 
 /* ---------- витрина каталога на главной ---------- */
 $('#seg').innerHTML = `<button class="all" type="button" data-m="all" aria-pressed="true">Весь кофе</button>` + ZC.CATS.map(c =>
