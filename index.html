@@ -1708,6 +1708,8 @@ html:not(.js) .hero2 video{display:none}
 @media (max-width:780px){ .m-buy{margin:4px -22px 0;padding:6px 22px 18px} }
 @media (max-width:720px){ .m-buy{margin:4px -18px 0;padding:4px 18px calc(14px + env(safe-area-inset-bottom))} .m-radar{max-width:280px} }
 #mStage .qg{right:66px}  /* в быстром просмотре оценка Q не прячется под кнопкой закрытия */
+.d-empty-b{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
+.d-empty-b .btn{margin-top:0}
 
 </style>
 <meta name="theme-color" content="#FF4D00">
@@ -2709,7 +2711,7 @@ html:not(.js) .hero2 video{display:none}
 
 <aside class="drawer" id="drawer" aria-label="Корзина" aria-hidden="true">
   <div class="d-head"><h3>Корзина <span id="dCount"></span></h3><button class="x" type="button" data-close="" aria-label="Закрыть">×</button></div>
-  <div class="items" id="items"><div class="d-empty">В корзине пока пусто.<br>Выберите способ заваривания или пройдите подбор.<br><a class="btn sm" href="https://www.zavodcoffee.ru/coffees" data-href="#/catalog" target="_blank" rel="noopener">Перейти в каталог</a></div></div>
+  <div class="items" id="items"><div class="d-empty">В корзине пока пусто.<br>Выберите кофе в каталоге или подберите кофе за&nbsp;3&nbsp;вопроса.<div class="d-empty-b"><a class="btn sm" href="https://www.zavodcoffee.ru/coffees" data-href="#/catalog" target="_blank" rel="noopener">Перейти в каталог</a><a class="btn sm ghost" href="#quiz" data-close="">Подобрать за 3 вопроса</a></div></div></div>
   <div class="d-foot" id="dFoot" style="display: none;">
     <form class="promo" id="promo"><label class="sr" for="promoIn">Промокод</label><input id="promoIn" placeholder="Промокод"><button class="btn sm dark" type="submit">Применить</button></form>
     <div class="promo-msg" id="promoMsg"></div>
@@ -3128,7 +3130,7 @@ function renderCart(){
       <div><a href="${ZC.link(p)}"><b>${esc(p.name)}</b></a><span>${ZC.UNIT(p, i.w).replace('за ','')}${i.grind ? ', ' + i.grind.toLowerCase() : ''}</span><br>
         <span class="stepper"><button type="button" data-dec="${k}" aria-label="Меньше">−</button><span>${i.qty}</span><button type="button" data-inc="${k}" aria-label="Больше">+</button></span></div>
       <div><span class="sum">${fmt(ZC.priceOf(p, i.w)*i.qty)}</span><button class="rm" type="button" data-rm="${k}">Удалить</button></div></div>`; }).join('')
-    : `<div class="d-empty">В корзине пока пусто.<br>Выберите способ заваривания или пройдите подбор.<br><a class="btn sm" href="#/catalog">Перейти в каталог</a></div>`;
+    : `<div class="d-empty">В корзине пока пусто.<br>Выберите кофе в каталоге или подберите кофе за&nbsp;3&nbsp;вопроса.<div class="d-empty-b"><a class="btn sm" href="#/catalog">Перейти в каталог</a><a class="btn sm ghost" href="#quiz" data-close>Подобрать за 3 вопроса</a></div></div>`;
 }
 ZC.applyPromo = v => {
   v = v.trim().toUpperCase().replace(/\s+/g, '');
