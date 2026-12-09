@@ -3037,10 +3037,16 @@ $$('[data-a]').forEach(el => { el.src = A[el.dataset.a]; });
 
 /* ---------- шапка ---------- */
 const hdr = $('#hdr');
-const setHH = () => document.documentElement.style.setProperty('--hh', (hdr.offsetHeight - 1) + 'px');
+let hhV = ''; const setHH = () => { const v = (hdr.offsetHeight - 1) + 'px'; if (v !== hhV) { hhV = v; document.documentElement.style.setProperty('--hh', v); } };
 addEventListener('resize', setHH);
-let scTick = 0, scIdle = 0;
+let scTick = 0, scIdle = 0, idleT = 0;
+/* Тяжёлые действия (запуск и остановка видео) откладываются до остановки прокрутки: ZC.afterScroll(fn) */
+const idleQ = new Map();
+ZC.scrollBusy = false;
+ZC.afterScroll = (key, fn) => { if (ZC.scrollBusy) idleQ.set(key, fn); else { idleQ.delete(key); fn(); } };
 const onScroll = () => {
+  ZC.scrollBusy = true; clearTimeout(idleT);
+  idleT = setTimeout(() => { ZC.scrollBusy = false; const q = [...idleQ.values()]; idleQ.clear(); q.forEach(f => f()); }, 180);
   if (!scTick) scTick = requestAnimationFrame(scFrame);
   /* пока страница едет, карточки под курсором не пересчитывают hover — это главный источник рывков */
   if (!scIdle) document.documentElement.classList.add('scrolling');
@@ -3070,7 +3076,7 @@ const scFrame = () => {
   ZC.emit('scroll');
 };
 addEventListener('scroll', onScroll, {passive:true}); scFrame(); setHH();
-$('#up').addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}));
+$('#up').addEventListener('click', () => ZC.smoothTo ? ZC.smoothTo(0) : scrollTo({top:0, behavior:'smooth'}));
 
 /* ---------- меню каталога ---------- */
 const catBtn = $('#catBtn'), mega = $('#mega');
@@ -3323,8 +3329,9 @@ ZC.on('favs', () => {});
 const reel = $('#heroReel'), hv = $('video', reel);
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
   new IntersectionObserver(async ([en]) => {
-    if (en.isIntersecting){ if (!hv.getAttribute('src')) hv.src = await ZC.vidURL(hv.dataset.v); hv.dataset.want = '1'; ZC.playSoon(hv); }
-    else { delete hv.dataset.want; hv.pause(); }
+    const on = en.isIntersecting;
+    ZC.afterScroll('hero', async () => { if (on){ if (!hv.getAttribute('src')) hv.src = await ZC.vidURL(hv.dataset.v); hv.dataset.want = '1'; ZC.playSoon(hv); }
+      else { delete hv.dataset.want; hv.pause(); } });
   }, {rootMargin: '300px 0px'}).observe(reel);
 
 /* ---------- полоса «Актуально сейчас» (data/promos.json) ---------- */
@@ -3344,7 +3351,7 @@ const fv = $('#film video');
 // ролик готовим заранее, за экран до блока, чтобы расшифровка не совпала с прокруткой; играет, только пока блок на виду
 new IntersectionObserver(async ([en]) => { if (en.isIntersecting && !fv.getAttribute('src')) fv.src = await ZC.vidURL(fv.dataset.v); }, {rootMargin: '900px 0px'}).observe(fv);
 // запускаем и останавливаем за 300 px до появления на экране, а не в момент, когда блок уже виден
-new IntersectionObserver(async ([en]) => { if (en.isIntersecting){ if (!fv.getAttribute('src')) fv.src = await ZC.vidURL(fv.dataset.v); ZC.playSoon(fv); } else fv.pause(); }, {rootMargin: '300px 0px'}).observe(fv);
+new IntersectionObserver(([en]) => { const on = en.isIntersecting; ZC.afterScroll('film', async () => { if (on){ if (!fv.getAttribute('src')) fv.src = await ZC.vidURL(fv.dataset.v); ZC.playSoon(fv); } else fv.pause(); }); }, {rootMargin: '300px 0px'}).observe(fv);
 (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => ZC.vidURL(fv.dataset.v));
 
 /* ---------- квиз ---------- */
@@ -4334,7 +4341,8 @@ route();
     return false;
   }
 
-  function stop(){ if (raf) cancelAnimationFrame(raf); raf = 0; }
+  let tween = false;
+  function stop(){ if (raf) cancelAnimationFrame(raf); raf = 0; tween = false; }
 
   function frame(t){
     const y = scrollY;
@@ -4355,6 +4363,7 @@ route();
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;          // горизонтальные карусели
     if (locked() || innerScroller(e.target)) return;
     let dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+    if (tween) stop();
     if (!raf){ cur = target = last = scrollY; prevT = 0; lim = maxY(); }
     target = Math.max(0, Math.min(lim, target + dy));
     e.preventDefault();
@@ -4364,8 +4373,24 @@ route();
   /* любое «ручное» действие прерывает инерцию */
   ['keydown', 'mousedown', 'touchstart', 'hashchange'].forEach(ev => addEventListener(ev, stop, {passive: true}));
 
+  /* «Наверх» и другие переходы по странице — тем же кадровым циклом, что колесо и бегущая строка */
+  const ease = t => 1 - Math.pow(1 - t, 4);   // сразу трогается, у цели замедляется
+  function smoothTo(y){
+    if (!mq.matches || calm.matches) { window.scrollTo({top: y, behavior: 'smooth'}); return; }
+    stop(); lim = maxY(); y = Math.max(0, Math.min(lim, y));
+    const y0 = scrollY, d = y - y0, T = Math.min(1300, 450 + Math.abs(d) * 0.12), t0 = performance.now();
+    if (!d) return;
+    tween = true; last = y0;
+    const f = t => {
+      if (Math.abs(scrollY - last) > 2) { raf = 0; tween = false; return; }
+      const k = Math.min(1, Math.max(0, (t - t0) / T));
+      window.scrollTo({top: y0 + d * ease(k), behavior: 'instant'}); last = scrollY;
+      if (k < 1) raf = requestAnimationFrame(f); else { raf = 0; tween = false; }
+    };
+    raf = requestAnimationFrame(f);
+  }
   window.ZC = window.ZC || {};
-  ZC.smoothStop = stop;
+  ZC.smoothStop = stop; ZC.smoothTo = smoothTo;
 })();
 
 </script>
