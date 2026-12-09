@@ -3325,14 +3325,15 @@ ZC.on('favs', () => {});
 /* Ролики процесса «от ягоды до пачки» (зерно, ростер, обжарка, выгрузка и фасовка) склеены в один бесшовный ролик
    с плавными переходами внутри. Раньше это были четыре отдельных видео, и каждое переключение запускало новый
    декодер — на компьютере это давало рывки прокрутки. Ролик играет, пока первый экран рядом с видимой областью;
-   ставится на паузу и запускается за пределами экрана, чтобы старт не совпадал с прокруткой. */
+   играет всё время, пока открыта главная. */
 const reel = $('#heroReel'), hv = $('video', reel);
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  /* огромный запас по краям: «на виду» = главная открыта. Ролик играет всё время, пока открыта главная,
+     и останавливается только при переходе на другую страницу — без пауз и повторных запусков при прокрутке */
   new IntersectionObserver(async ([en]) => {
-    const on = en.isIntersecting;
-    ZC.afterScroll('hero', async () => { if (on){ if (!hv.getAttribute('src')) hv.src = await ZC.vidURL(hv.dataset.v); hv.dataset.want = '1'; ZC.playSoon(hv); }
-      else { delete hv.dataset.want; hv.pause(); } });
-  }, {rootMargin: '300px 0px'}).observe(reel);
+    if (en.isIntersecting){ if (!hv.getAttribute('src')) hv.src = await ZC.vidURL(hv.dataset.v); hv.dataset.want = '1'; ZC.playSoon(hv); }
+    else { delete hv.dataset.want; hv.pause(); }
+  }, {rootMargin: '100000px 0px'}).observe(reel);
 
 /* ---------- полоса «Актуально сейчас» (data/promos.json) ---------- */
 $('#promoRow').innerHTML = (window.ZC_PROMOS || []).map(c => {
@@ -3351,7 +3352,8 @@ const fv = $('#film video');
 // ролик готовим заранее, за экран до блока, чтобы расшифровка не совпала с прокруткой; играет, только пока блок на виду
 new IntersectionObserver(async ([en]) => { if (en.isIntersecting && !fv.getAttribute('src')) fv.src = await ZC.vidURL(fv.dataset.v); }, {rootMargin: '900px 0px'}).observe(fv);
 // запускаем и останавливаем за 300 px до появления на экране, а не в момент, когда блок уже виден
-new IntersectionObserver(([en]) => { const on = en.isIntersecting; ZC.afterScroll('film', async () => { if (on){ if (!fv.getAttribute('src')) fv.src = await ZC.vidURL(fv.dataset.v); ZC.playSoon(fv); } else fv.pause(); }); }, {rootMargin: '300px 0px'}).observe(fv);
+// играет всё время, пока открыта главная (запуск — когда браузер свободен, чтобы не мешать первой отрисовке)
+new IntersectionObserver(([en]) => { if (en.isIntersecting) (window.requestIdleCallback || (f => setTimeout(f, 600)))(async () => { if (!fv.getAttribute('src')) fv.src = await ZC.vidURL(fv.dataset.v); ZC.playSoon(fv); }, {timeout: 1500}); else fv.pause(); }, {rootMargin: '100000px 0px'}).observe(fv);
 (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => ZC.vidURL(fv.dataset.v));
 
 /* ---------- квиз ---------- */
