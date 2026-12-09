@@ -3258,7 +3258,12 @@ const ZC = window.ZC, A = ZC.A, {$, $$, fmt} = ZC;
    но в некоторых окнах предпросмотра fetch запрещён, и видео не запускалось. Теперь строка расшифровывается
    без запроса; если blob: тоже запрещён, ролик ставится как data: напрямую. */
 const vidCache = {};
+/* Ролики первого экрана в высоком качестве (1920×1050) лежат отдельными файлами в папке video/ рядом со страницей
+   и грузятся только на широком экране. Если файла нет или он не открылся, играет встроенная версия 1280×700. */
+const HQ = {v0: 'video/hero-v0.mp4', v1: 'video/hero-v1.mp4', v3: 'video/hero-v3.mp4'}, hqBad = {};
+const wantHQ = () => matchMedia('(min-width: 1100px)').matches && !(navigator.connection && navigator.connection.saveData);
 ZC.vidURL = async k => {
+  if (HQ[k] && !hqBad[k] && wantHQ() && /^(https?|file):$/.test(location.protocol)) return HQ[k];
   const s = A[k]; if (!/^data:/.test(s)) return s;
   if (!vidCache[k]) {
     try { const i = s.indexOf(','), mime = s.slice(5, i).split(';')[0], bin = atob(s.slice(i + 1)), u8 = new Uint8Array(bin.length);
@@ -3268,6 +3273,9 @@ ZC.vidURL = async k => {
   }
   return vidCache[k];
 };
+/* файл высокого качества не открылся -> встроенная версия */
+document.addEventListener('error', async e => { const v = e.target, k = v.dataset && v.dataset.v;
+  if (v.tagName === 'VIDEO' && k && HQ[k] && (v.getAttribute('src') || '').endsWith(HQ[k])) { hqBad[k] = 1; v.src = await ZC.vidURL(k); if (v.dataset.want) ZC.playSoon(v); } }, true);
 /* blob: не открылся -> пробуем data: напрямую */
 document.addEventListener('error', e => { const v = e.target; if (v.tagName === 'VIDEO' && v.dataset.v && /^blob:/.test(v.src) && /^data:/.test(A[v.dataset.v])) { vidCache[v.dataset.v] = A[v.dataset.v]; v.src = A[v.dataset.v]; if (v.dataset.want) ZC.playSoon(v); } }, true);
 /* браузер запретил автозапуск -> запускаем при первом касании, прокрутке или клике */
